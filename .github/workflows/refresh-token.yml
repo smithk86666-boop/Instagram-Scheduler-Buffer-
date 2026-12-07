@@ -1,0 +1,40 @@
+name: Refresh Instagram token
+
+# Instagram tokens last 60 days. This renews it weekly and stores the new one
+# as the IG_ACCESS_TOKEN secret. Needs the GH_SECRETS_PAT secret (see README).
+on:
+  schedule:
+    - cron: "41 9 * * 1"   # Mondays
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check setup
+        env:
+          HAS_PAT: ${{ secrets.GH_SECRETS_PAT != '' }}
+        run: |
+          if [ "$HAS_PAT" != "true" ]; then
+            echo "::error::GH_SECRETS_PAT secret is missing, so the token can't renew itself. Add it (README step 6) or make a new Instagram token before it expires."
+            exit 1
+          fi
+      - name: Refresh and store token
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_SECRETS_PAT }}
+        run: |
+          umask 077
+          tokfile="$(mktemp)"
+          trap 'rm -f "$tokfile"' EXIT
+          python -m scheduler refresh-token --out "$tokfile"
+          gh secret set IG_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY" < "$tokfile"
+          echo "Stored the renewed token."

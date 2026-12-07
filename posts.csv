@@ -1,0 +1,31 @@
+post_id,ready,publish_at,type,media,caption,message_group,variant,alt_text
+privacy-a,no,2026-12-15 09:00,image,sample-speaker.jpg,"No microphone, so nothing you say is heard or recorded.
+
+Dio Node plays music in every room, and listens to nothing.
+
+#homeaudio #privacy #airplay2",privacy,A,Dio Node speaker on a kitchen shelf
+privacy-b,no,2026-12-17 09:00,image,sample-speaker.jpg,"Other speakers keep a microphone on in every room. Dio doesn't have one.
+
+No cloud account, and your data is never sold.
+
+#homeaudio #privacy #airplay2",privacy,B,Dio Node speaker on a kitchen shelf
+simple-a,no,2026-12-19 09:00,image,sample-speaker.jpg,"Plug it in and play in under a minute.
+
+No app. No account. Just music in every room.
+
+#homeaudio #airplay2 #simplehome",simplicity,A,Dio Node speaker on a kitchen shelf
+simple-b,no,2026-12-22 09:00,image,sample-speaker.jpg,"Music in every room, without the smart-home hassle.
+
+Dio skips the apps and settings, so the whole house just plays.
+
+#homeaudio #airplay2 #simplehome",simplicity,B,Dio Node speaker on a kitchen shelf
+parents-a,no,2026-12-24 09:00,carousel,sample-speaker.jpg|sample-room.jpg,"One of us in the nursery, one in the kitchen, same podcast in both rooms.
+
+And no microphone anywhere near the baby.
+
+#newparents #homeaudio #airplay2",multiroom-parents,A,Dio Node speaker in a nursery
+host-a,no,2026-12-26 09:00,image,sample-room.jpg,"Friends over? The whole home fills with music, every room in sync.
+
+Works with the AirPlay 2 speakers you already have.
+
+#hosting #homeaudio #airplay2",multiroom-host,A,Living room with a Dio Node speaker

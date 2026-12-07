@@ -1,0 +1,52 @@
+name: Publish due posts
+
+on:
+  schedule:
+    # Every 15 minutes, off the busy top of the hour. GitHub can run these
+    # a few minutes late. Private repo? change to "7,37 * * * *" (see README).
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: show what would post, post nothing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ig-state
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Publish
+        id: publish
+        continue-on-error: true
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          export REPO_PRIVATE="$(gh api "repos/$GITHUB_REPOSITORY" --jq .private || echo unknown)"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python -m scheduler publish --dry-run
+          else
+            python -m scheduler publish
+          fi
+      - name: Save log
+        if: always()
+        run: bash scripts/save_data.sh "Publish log update"
+      - name: Report failure
+        if: steps.publish.outcome == 'failure'
+        run: |
+          echo "::error::One or more posts failed. Open this run's 'Publish' step to see why."
+          exit 1

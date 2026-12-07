@@ -1,0 +1,8 @@
+{
+  "timezone": "America/Los_Angeles",
+  "late_grace_hours": 6,
+  "max_posts_per_run": 3,
+  "max_attempts": 3,
+  "settled_after_hours": 72,
+  "graph_version": "v26.0"
+}
