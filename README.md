@@ -51,7 +51,11 @@ Repository → **Settings → Secrets and variables → Actions → New reposito
 - Name: `IG_ACCESS_TOKEN`
 - Secret: paste the token from step 2.
 
-### 5. Test it
+### 5. Switch the schedule on
+Repository → **Settings → Secrets and variables → Actions → Variables tab → New repository variable**.
+Name `SETUP_DONE`, value `yes`. (Until you do, the 15-minute jobs stay switched off so you don't get failure emails during setup. Manual runs always work.)
+
+### 6. Test it
 1. Go to the **Actions** tab. If GitHub asks, click **I understand my workflows, go ahead and enable them**.
 2. Click **Publish due posts → Run workflow** (leave "Dry run" ticked) → **Run workflow**.
    Open the run: it should say "Nothing due right now" or list what it would post.
@@ -59,7 +63,7 @@ Repository → **Settings → Secrets and variables → Actions → New reposito
    (in Pacific time unless you change `config.json`). Within about 20 minutes it should appear on
    Instagram, and **data/published.csv** will show the link.
 
-### 6. Let the token renew itself (recommended)
+### 7. Let the token renew itself (recommended)
 Instagram tokens expire after 60 days. The **Refresh Instagram token** workflow renews it every
 Monday, but it needs permission to update the secret:
 1. GitHub → your profile picture → **Settings → Developer settings → Personal access tokens →

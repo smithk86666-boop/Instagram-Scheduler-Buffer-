@@ -21,6 +21,8 @@ concurrency:
 
 jobs:
   publish:
+    # Stay quiet until the token secret exists, so setup doesn't spam failure emails.
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.SETUP_DONE == 'yes' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

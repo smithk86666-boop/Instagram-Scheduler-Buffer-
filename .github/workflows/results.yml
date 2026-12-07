@@ -14,6 +14,7 @@ concurrency:
 
 jobs:
   results:
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.SETUP_DONE == 'yes' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
