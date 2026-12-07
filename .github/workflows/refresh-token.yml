@@ -24,7 +24,7 @@ jobs:
           HAS_PAT: ${{ secrets.GH_SECRETS_PAT != '' }}
         run: |
           if [ "$HAS_PAT" != "true" ]; then
-            echo "::error::GH_SECRETS_PAT secret is missing, so the token can't renew itself. Add it (README step 6) or make a new Instagram token before it expires."
+            echo "::error::GH_SECRETS_PAT secret is missing, so the token can't renew itself. Add it (README step 7) or make a new Instagram token before it expires."
             exit 1
           fi
       - name: Refresh and store token
